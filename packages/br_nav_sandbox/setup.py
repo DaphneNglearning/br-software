@@ -40,6 +40,7 @@ setup(
             'match_scenario_director = br_nav_sandbox.match_scenario_director:main',
             'teleop_gui = br_nav_sandbox.teleop_gui:main',
             'teleop_keyboard = br_nav_sandbox.teleop_keyboard:main',
+            'odometry = br_nav_sandbox.odometry:main',
         ],
     },
 )

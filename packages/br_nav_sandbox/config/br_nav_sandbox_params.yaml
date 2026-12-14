@@ -77,3 +77,31 @@ l1_sim_bridge:
     num_beams: 360
     range_min: 0.08
     range_max: 8.0
+
+odometry:
+  ros__parameters:
+    odom_frame: odom
+    base_frame: base_link
+    imu_frame: imu_link
+    publish_rate_hz: 50.0
+    publish_tf: true
+    publish_imu: true
+    imu_source: topic            # 'topic' (/imu/data) or 'i2c' (direct MPU-6050)
+    encoder_source: auto         # 'auto', 'joint_states', 'wheel_speeds', or 'wheel_ticks'
+    i2c_bus: 1
+    i2c_address: 104             # 0x68 (AD0=GND); use 105 for 0x69 (AD0=VCC)
+    gyro_fs_sel: 1               # 1 = +-500 deg/s (65.5 LSB/(deg/s))
+    accel_afs_sel: 0             # 0 = +-2g (16384 LSB/g)
+    dlpf_cfg: 3                  # 3 = 42 Hz gyro / 44 Hz accel bandwidth
+    imu_sample_rate_hz: 100.0
+    calibrate_on_startup: true
+    calibration_samples: 100
+    wheel_radius: 0.075
+    half_length: 0.25
+    half_width: 0.25
+    wheel_signs: [1.0, 1.0, 1.0, 1.0]
+    ticks_per_rev: 4096.0
+    odom_linear_scale: 1.0
+    imu_timeout_s: 0.25
+    encoder_timeout_s: 0.25
+    complementary_alpha: 0.98
